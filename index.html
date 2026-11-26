@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>30 Plants. Your week of plants, on one card.</title>
+  <meta name="description" content="30 Plants is a weekly card for counting how many different plants you ate, not how Monday looked. Join the waitlist for the iOS app.">
+  <meta property="og:title" content="30 Plants. Your week of plants, on one card.">
+  <meta property="og:description" content="A weekly card for counting plant variety. Coming to iOS.">
+  <meta property="og:image" content="img/og.jpg">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,560;0,9..144,600;1,9..144,400;1,9..144,560&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --cream: #F6F0E6;
+      --cream-deep: #EDE4D4;
+      --ink: #1A1714;
+      --olive: #3F5C3A;
+      --olive-deep: #30482E;
+      --terracotta: #B8563A;
+      --rule: #C4B8A6;
+      --muted: #5C544A;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      background: var(--cream);
+      color: var(--ink);
+      font-family: Inter, system-ui, sans-serif;
+      font-size: 18px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap {
+      width: min(1080px, calc(100% - 48px));
+      margin: 0 auto;
+      padding: 36px 0 80px;
+    }
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 8px 0 56px;
+    }
+    .wordmark {
+      font-family: Inter, sans-serif;
+      font-weight: 500;
+      font-size: 13px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--olive);
+      text-decoration: none;
+    }
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: center;
+      padding-bottom: 80px;
+    }
+    h1 {
+      font-family: Fraunces, "Times New Roman", serif;
+      font-weight: 560;
+      font-optical-sizing: auto;
+      font-size: clamp(40px, 5.4vw, 72px);
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      margin: 0 0 24px;
+    }
+    .lead {
+      font-size: 1.05rem;
+      color: var(--muted);
+      max-width: 34em;
+      margin: 0 0 32px;
+    }
+    form {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: stretch;
+      max-width: 520px;
+    }
+    label.sr {
+      position: absolute;
+      width: 1px; height: 1px;
+      overflow: hidden;
+      clip: rect(0,0,0,0);
+    }
+    input[type="email"] {
+      flex: 1 1 220px;
+      height: 52px;
+      border: 1px solid var(--rule);
+      background: #FBF7F0;
+      color: var(--ink);
+      font: 400 16px Inter, system-ui, sans-serif;
+      padding: 0 16px;
+      border-radius: 8px;
+      outline: none;
+    }
+    input[type="email"]:focus {
+      border-color: var(--olive);
+      box-shadow: 0 0 0 3px rgba(63, 92, 58, 0.16);
+    }
+    button {
+      height: 52px;
+      padding: 0 22px;
+      border: 0;
+      border-radius: 8px;
+      background: var(--olive);
+      color: var(--cream);
+      font: 500 16px Inter, system-ui, sans-serif;
+      cursor: pointer;
+    }
+    button:hover { background: var(--olive-deep); }
+    .fine {
+      margin: 14px 0 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .card-col img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 16px;
+      box-shadow: 0 18px 40px rgba(26, 23, 20, 0.10);
+    }
+    .card-caption {
+      margin: 12px 0 0;
+      font-size: 13px;
+      color: var(--muted);
+      text-align: center;
+    }
+    .rule {
+      height: 1px;
+      background: var(--rule);
+      border: 0;
+      margin: 0 0 64px;
+    }
+    .points {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+      padding-bottom: 72px;
+    }
+    .points h2 {
+      font-family: Fraunces, "Times New Roman", serif;
+      font-weight: 560;
+      font-size: 28px;
+      margin: 0 0 10px;
+      letter-spacing: -0.02em;
+    }
+    .points p { margin: 0; color: var(--muted); font-size: 16px; }
+    .kicker {
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--olive);
+      font-weight: 500;
+      margin-bottom: 8px;
+    }
+    footer {
+      border-top: 1px solid var(--rule);
+      padding-top: 28px;
+      font-size: 13px;
+      color: var(--muted);
+      display: grid;
+      gap: 12px;
+    }
+    footer a { color: var(--olive); }
+    .honeypot {
+      position: absolute;
+      left: -9999px;
+      opacity: 0;
+      height: 0;
+      width: 0;
+    }
+    @media (max-width: 860px) {
+      .wrap { width: min(1080px, calc(100% - 32px)); }
+      .hero { grid-template-columns: 1fr; gap: 36px; }
+      .points { grid-template-columns: 1fr; gap: 28px; }
+      h1 { font-size: 44px; }
+      header { padding-bottom: 36px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="wordmark" href="./">30 Plants</a>
+    </header>
+
+    <section class="hero">
+      <div>
+        <h1>Your week of plants, on one card.</h1>
+        <p class="lead">Most weeks, the same few plants show up on repeat. 30 Plants is a simple weekly card for counting how many different ones you ate by Sunday, not how the first day looked.</p>
+        <form action="https://formsubmit.co/steadyfasting@mail.grokbot.com" method="POST">
+          <input type="hidden" name="_subject" value="30 Plants waitlist">
+          <input type="hidden" name="_template" value="box">
+          <input type="hidden" name="_captcha" value="false">
+          <input type="hidden" name="_next" value="https://chamindg.github.io/30plants-waitlist/thanks.html">
+          <input type="text" name="_gotcha" class="honeypot" tabindex="-1" autocomplete="off">
+          <label class="sr" for="email">Email address</label>
+          <input id="email" type="email" name="email" required placeholder="Email address" autocomplete="email">
+          <button type="submit">Join the waitlist</button>
+        </form>
+        <p class="fine">We will only email you when the iOS app is ready to try. No ads, no newsletter sequence.</p>
+      </div>
+      <div class="card-col">
+        <img src="img/sample-card.jpg" width="1080" height="1520" alt="A sample 30 Plants weekly card showing 12 of 30 plants, including oats, banana, peanut butter, coffee, rice, broccoli, apple, potato, lentils, mixed berries, pumpkin seeds, and parsley. Labeled as a sample week, not a personal log.">
+        <p class="card-caption">A sample week, not a personal log or a screenshot of a shipped app.</p>
+      </div>
+    </section>
+
+    <hr class="rule">
+
+    <section class="points">
+      <div>
+        <div class="kicker">The habit</div>
+        <h2>Count variety.</h2>
+        <p>Thirty different plants in a week is a popular goal, not a perfect score. Beans, grains, nuts, seeds, herbs, coffee, and produce all count.</p>
+      </div>
+      <div>
+        <div class="kicker">The card</div>
+        <h2>See the week.</h2>
+        <p>The point is a Sunday card you might actually want to keep. A quiet grid that fills as you go, made to be glanced at, not audited.</p>
+      </div>
+      <div>
+        <div class="kicker">The pace</div>
+        <h2>No new diet.</h2>
+        <p>You do not need a new grocery list to start. A few pantry adds, such as lentils, frozen berries, seeds, and herbs, raise the count.</p>
+      </div>
+    </section>
+
+    <footer>
+      <p>General wellness, not medical advice. If you are changing how you eat, check with your clinician. Add plant foods gradually and drink water.</p>
+      <p>30 Plants is in the works as an iOS app. This page is a waitlist only. Food photographs on the sample card are from Pexels.</p>
+    </footer>
+  </div>
+</body>
+</html>
